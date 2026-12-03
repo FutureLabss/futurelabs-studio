@@ -1,5 +1,6 @@
 /** @type {import('next').NextConfig} */
 
+// Security headers live in public/_headers (static export, served by Cloudflare).
 const securityHeaders = [
   {
     key: 'X-DNS-Prefetch-Control',
@@ -23,20 +24,12 @@ const nextConfig = {
   reactStrictMode: true,
   images: {
     domains: ['res.cloudinary.com'],
+    unoptimized: true,
   },
   webpack: true,
   webpack: (config) => {
     config.resolve.fallback = {fs: false}
     return config
-  },
-  async headers() {
-    return [
-      {
-        // Apply these headers to all routes in your application.
-        source: '/:path*',
-        headers: securityHeaders,
-      },
-    ]
   },
 }
 
